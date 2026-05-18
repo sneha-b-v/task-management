@@ -1,0 +1,188 @@
+/* ── Reset & Base ──────────────────────────────────────── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f0f2f5;
+  color: #333;
+  min-height: 100vh;
+}
+
+/* ── Layout ────────────────────────────────────────────── */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+/* ── Navbar ────────────────────────────────────────────── */
+.navbar {
+  background: #2563eb;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+.navbar-brand { color: #fff; font-size: 1.2rem; font-weight: 700; text-decoration: none; }
+.navbar-links { list-style: none; display: flex; gap: 20px; }
+.navbar-links a { color: #fff; text-decoration: none; font-size: 0.95rem; opacity: 0.9; }
+.navbar-links a:hover { opacity: 1; text-decoration: underline; }
+
+/* ── Page Title ─────────────────────────────────────────── */
+.page-title {
+  font-size: 1.7rem;
+  margin-bottom: 20px;
+  color: #1e293b;
+  border-left: 4px solid #2563eb;
+  padding-left: 12px;
+}
+
+/* ── Toolbar (filter + button row) ─────────────────────── */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.filter-group { display: flex; gap: 10px; flex-wrap: wrap; }
+.filter-group select {
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  background: #fff;
+  cursor: pointer;
+}
+
+/* ── Buttons ───────────────────────────────────────────── */
+.btn {
+  display: inline-block;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+}
+.btn-primary  { background: #2563eb; color: #fff; }
+.btn-primary:hover  { background: #1d4ed8; }
+.btn-warning  { background: #f59e0b; color: #fff; }
+.btn-warning:hover  { background: #d97706; }
+.btn-danger   { background: #ef4444; color: #fff; }
+.btn-danger:hover   { background: #dc2626; }
+.btn-secondary { background: #e2e8f0; color: #334155; }
+.btn-secondary:hover { background: #cbd5e1; }
+
+/* ── Task Cards ─────────────────────────────────────────── */
+.tasks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.task-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-left: 5px solid #cbd5e1;
+}
+.task-card.priority-High     { border-left-color: #ef4444; }
+.task-card.priority-Medium   { border-left-color: #f59e0b; }
+.task-card.priority-Low      { border-left-color: #22c55e; }
+
+.task-card h3 { font-size: 1.05rem; color: #1e293b; }
+.task-card p  { font-size: 0.88rem; color: #64748b; line-height: 1.5; flex: 1; }
+
+.task-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+.badge-status-Pending     { background: #fef9c3; color: #854d0e; }
+.badge-status-In-Progress { background: #dbeafe; color: #1e40af; }
+.badge-status-Completed   { background: #dcfce7; color: #166534; }
+.badge-priority-High      { background: #fee2e2; color: #991b1b; }
+.badge-priority-Medium    { background: #fef3c7; color: #92400e; }
+.badge-priority-Low       { background: #d1fae5; color: #065f46; }
+
+.due-date { font-size: 0.8rem; color: #94a3b8; }
+
+.card-actions { display: flex; gap: 8px; margin-top: 4px; }
+
+/* ── Form Card ──────────────────────────────────────────── */
+.form-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 30px;
+  max-width: 560px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+.form-card h2 { font-size: 1.3rem; margin-bottom: 22px; color: #1e293b; }
+
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+.form-group label { font-size: 0.9rem; font-weight: 600; color: #475569; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  font-size: 0.95rem;
+  outline: none;
+  font-family: inherit;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: #2563eb; }
+.form-group textarea { resize: vertical; min-height: 90px; }
+
+.form-actions { display: flex; gap: 10px; margin-top: 6px; }
+
+/* ── Feedback ───────────────────────────────────────────── */
+.success-msg { background: #dcfce7; color: #166534; padding: 10px 16px; border-radius: 5px; margin-bottom: 16px; font-size: 0.9rem; }
+.error-msg   { background: #fee2e2; color: #991b1b; padding: 10px 16px; border-radius: 5px; margin-bottom: 16px; font-size: 0.9rem; }
+
+/* ── Stats Bar ──────────────────────────────────────────── */
+.stats-bar {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.stat-box {
+  background: #fff;
+  border-radius: 8px;
+  padding: 14px 22px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  text-align: center;
+  flex: 1;
+  min-width: 100px;
+}
+.stat-box .stat-num  { font-size: 1.6rem; font-weight: 700; color: #2563eb; }
+.stat-box .stat-label { font-size: 0.8rem; color: #64748b; margin-top: 2px; }
+
+/* ── Empty / Loading ────────────────────────────────────── */
+.loading-text { text-align: center; padding: 60px; color: #94a3b8; }
+.empty-state  { text-align: center; padding: 60px 20px; color: #94a3b8; font-size: 1rem; }
+
+.back-link { display: inline-block; margin-bottom: 20px; color: #2563eb; text-decoration: none; font-size: 0.9rem; }
+.back-link:hover { text-decoration: underline; }
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .tasks-grid { grid-template-columns: 1fr; }
+  .toolbar { flex-direction: column; align-items: flex-start; }
+  .stats-bar .stat-box { min-width: 80px; }
+}
