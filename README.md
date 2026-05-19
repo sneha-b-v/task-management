@@ -938,3 +938,326 @@ pm2 restart task-frontend
 ---
 
 👨‍💻 Made for Cloud Computing Practical Assignment
+
+
+
+📄 Employee Management Lightning Web Component (LWC)
+🖥️ Linux Setup + Full Project Guide
+📌 Project Overview
+
+This project is a Lightning Web Component (LWC) built in Salesforce that allows users to manage employee records with validations:
+
+✔ Validations Included:
+Employee Name ≥ 3 characters
+Employee ID > 0 and unique
+Salary between 10,000 and 500,000
+Valid email format
+Department selection required
+Joining date cannot be in the future
+🐧 1. Linux System Setup
+🔹 Install Node.js & npm
+sudo apt update
+sudo apt install nodejs npm -y
+
+Check version:
+
+node -v
+npm -v
+🔹 Install Salesforce CLI
+npm install -g @salesforce/cli
+
+Verify:
+
+sf --version
+🔹 Install VS Code (Optional but recommended)
+sudo snap install code --classic
+🔹 Install Salesforce Extension Pack
+
+Open VS Code → Extensions → Install:
+
+Salesforce Extension Pack
+🔐 2. Login to Salesforce Org
+sf org login web
+Browser opens
+Login to Developer Org
+Authorize access
+📁 3. Create Salesforce Project
+sf project generate --name employee-management-lwc
+cd employee-management-lwc
+⚡ 4. Create LWC Component
+sf lightning generate component --name employeeManagement --type lwc
+
+Generated files:
+
+force-app/main/default/lwc/employeeManagement/
+✏️ 5. LWC File Contents
+📄 employeeManagement.html
+<template>
+    <lightning-card title="Employee Management System">
+
+        <div class="slds-p-around_medium">
+
+            <lightning-input 
+                label="Employee Name"
+                value={name}
+                data-field="name"
+                onchange={handleChange}>
+            </lightning-input>
+
+            <lightning-input 
+                label="Employee ID"
+                type="number"
+                value={empId}
+                data-field="empId"
+                onchange={handleChange}>
+            </lightning-input>
+
+            <lightning-input 
+                label="Salary"
+                type="number"
+                value={salary}
+                data-field="salary"
+                onchange={handleChange}>
+            </lightning-input>
+
+            <lightning-input 
+                label="Email"
+                type="email"
+                value={email}
+                data-field="email"
+                onchange={handleChange}>
+            </lightning-input>
+
+            <lightning-combobox
+                label="Department"
+                value={department}
+                options={departmentOptions}
+                data-field="department"
+                onchange={handleChange}>
+            </lightning-combobox>
+
+            <lightning-input 
+                type="date"
+                label="Joining Date"
+                value={joiningDate}
+                data-field="joiningDate"
+                onchange={handleChange}>
+            </lightning-input>
+
+            <lightning-button 
+                label="Save Employee"
+                variant="brand"
+                onclick={handleSubmit}>
+            </lightning-button>
+
+            <p class="slds-text-color_error">{error}</p>
+
+        </div>
+
+    </lightning-card>
+</template>
+📄 employeeManagement.js
+import { LightningElement, track } from 'lwc';
+
+export default class EmployeeManagement extends LightningElement {
+
+    @track name = '';
+    @track empId;
+    @track salary;
+    @track email = '';
+    @track department = '';
+    @track joiningDate;
+    @track error = '';
+
+    existingIds = new Set();
+
+    departmentOptions = [
+        { label: 'IT', value: 'IT' },
+        { label: 'HR', value: 'HR' },
+        { label: 'Finance', value: 'Finance' },
+        { label: 'Sales', value: 'Sales' }
+    ];
+
+    handleChange(event) {
+        const field = event.target.dataset.field;
+        this[field] = event.target.value;
+    }
+
+    validate() {
+
+        this.error = '';
+
+        if (!this.name || this.name.length < 3) {
+            this.error = "Employee Name must be at least 3 characters.";
+            return false;
+        }
+
+        if (!this.empId || this.empId <= 0) {
+            this.error = "Employee ID must be greater than 0.";
+            return false;
+        }
+
+        if (this.existingIds.has(this.empId)) {
+            this.error = "Employee ID must be unique.";
+            return false;
+        }
+
+        if (this.salary < 10000 || this.salary > 500000) {
+            this.error = "Salary must be between 10,000 and 500,000.";
+            return false;
+        }
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(this.email)) {
+            this.error = "Invalid email format.";
+            return false;
+        }
+
+        if (!this.department) {
+            this.error = "Please select a department.";
+            return false;
+        }
+
+        const today = new Date().toISOString().split('T')[0];
+        if (this.joiningDate > today) {
+            this.error = "Joining date cannot be a future date.";
+            return false;
+        }
+
+        return true;
+    }
+
+    handleSubmit() {
+        if (this.validate()) {
+
+            this.existingIds.add(this.empId);
+
+            this.error = "Employee saved successfully!";
+
+            this.name = '';
+            this.empId = '';
+            this.salary = '';
+            this.email = '';
+            this.department = '';
+            this.joiningDate = '';
+        }
+    }
+}
+📄 employeeManagement.js-meta.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <isExposed>true</isExposed>
+
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__HomePage</target>
+        <target>lightning__RecordPage</target>
+    </targets>
+</LightningComponentBundle>
+🚀 6. Deploy to Salesforce
+sf project deploy start
+📲 7. Add Component to UI
+Open Salesforce Org
+Go to App Builder
+Choose Home Page / App Page
+
+Drag:
+
+employeeManagement
+Save → Activate
+🧪 8. Testing Checklist
+Field	Rule
+Name	≥ 3 characters
+ID	> 0 & unique
+Salary	10k–500k
+Email	Valid format
+Department	Required
+Joining Date	Not future
+🏁 Final Output
+
+✔ Working LWC form
+✔ Real-time validation
+✔ Salesforce Lightning UI
+✔ Clean deployment-ready project
+🚀 STEP 1: Open Your Project in VS Code (Linux)
+
+Go to your project folder:
+
+cd employee-management-lwc
+code .
+🔐 STEP 2: Login to Salesforce Org
+
+If not already logged in:
+
+sf org login web
+A browser will open
+Login to your Developer Org
+Click Allow
+📦 STEP 3: Deploy Your LWC to Salesforce
+
+From your project root folder:
+
+sf project deploy start
+
+👉 This uploads your LWC code to Salesforce Org.
+
+📲 STEP 4: Open Salesforce Org
+
+Run:
+
+sf org open
+
+This opens your Salesforce dashboard in browser.
+
+🧩 STEP 5: Add Component to Lightning Page
+
+Now inside Salesforce UI:
+
+1. Go to:
+⚙️ Setup → Lightning App Builder
+2. Choose:
+Home Page OR App Page
+3. Click Edit
+4. Drag your component:
+employeeManagement
+
+from left sidebar → drop into page
+
+💾 STEP 6: Save and Activate
+Click Save
+Click Activate
+▶️ STEP 7: Run / View Component
+
+Now go to:
+
+👉 Home Page or App Page you edited
+
+You will see:
+
+✔ Employee Form
+✔ Input fields
+✔ Save button
+✔ Validation working
+
+🧪 STEP 8: Test It
+
+Try entering:
+
+Name < 3 characters → ❌ error
+Salary < 10000 → ❌ error
+Wrong email → ❌ error
+Future date → ❌ error
+Correct data → ✅ success message
+⚠️ If Component NOT Visible
+
+Check these:
+
+✔ Check deployment
+sf project deploy start
+✔ Check meta file includes:
+<isExposed>true</isExposed>
+✔ Check targets:
+lightning__HomePage
+lightning__AppPage
+lightni
